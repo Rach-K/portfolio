@@ -5,82 +5,428 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rachel Kunjumon - Data Engineering Portfolio</title>
 <style>
-  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --accent:#0b5cad; --bg:#ffffff; }
+  :root {
+    --teal: #0f9d8a;
+    --indigo: #4f46e5;
+    --amber: #f59e0b;
+    --rose: #e11d48;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --bg: #f5f7fb;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --ink:#f1f1f1; --muted:#a8a8a8; --line:#333; --accent:#7ab8ff; --bg:#161618; }
+    :root { --ink:#f3f4f6; --muted:#9ca3af; --card:#1f2431; --bg:#111827; }
   }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 2rem; margin: 0 0 4px; }
-  h2 { font-size: 1.2rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  h3 { font-size: 1.05rem; margin: 0 0 6px; }
-  p { margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 16px; }
-  .links a { color: var(--accent); text-decoration: none; margin-right: 16px; }
-  .links a:hover { text-decoration: underline; }
-  .project { margin: 0 0 24px; }
-  .tag { display:inline-block; font-size:.8rem; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin:0 6px 6px 0; }
-  ul { padding-left: 20px; margin: 0; }
-  li { margin-bottom: 6px; }
-  .meta { color: var(--muted); font-size: .92rem; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 80px 20px 104px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(120deg, var(--indigo), var(--teal), var(--amber));
+    background-size: 200% 200%;
+    animation: shift 14s ease infinite;
+  }
+  .hero .kicker {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.18);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    animation: rise .8s ease both;
+  }
+  .hero h1 { font-size: 2.8rem; margin: 0 0 8px; letter-spacing: -0.5px; animation: rise .8s .1s ease both; }
+  .hero .role { font-size: 1.1rem; margin: 0 0 16px; opacity: .95; animation: rise .8s .2s ease both; }
+  .hero .intro { max-width: 640px; margin: 0 auto 26px; opacity: .92; animation: rise .8s .3s ease both; }
+  .links { animation: rise .8s .4s ease both; }
+  .links a {
+    display: inline-block;
+    margin: 6px 6px 0;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--indigo);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .links a:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+
+  /* Headline stats */
+  .stats {
+    max-width: 860px;
+    margin: -56px auto 0;
+    padding: 0 20px;
+    position: relative;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(31,41,55,.1);
+    border-bottom: 4px solid var(--accent);
+    animation: rise .6s ease both;
+  }
+  .stat .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .stat .label { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
+  section { margin-top: 44px; }
+  h2 { font-size: 1.4rem; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+  h2::before {
+    content: "";
+    width: 6px;
+    height: 24px;
+    border-radius: 3px;
+    background: linear-gradient(var(--teal), var(--indigo));
+  }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
+  .story { background: var(--card); border-radius: 18px; padding: 28px 28px 24px 34px; box-shadow: 0 6px 20px rgba(31,41,55,.08); position: relative; overflow: hidden; }
+  .story::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--teal), var(--indigo), var(--amber)); }
+  .story h2 { margin-bottom: 12px; }
+  .story p { font-size: 1.02rem; margin: 0 0 14px; }
+  .story p:first-of-type { font-size: 1.15rem; font-weight: 600; color: var(--indigo); }
+
+  /* Journey: clickable steps */
+  .timeline { position: relative; padding-left: 38px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(var(--teal), var(--indigo), var(--amber), var(--rose));
+  }
+  .step { position: relative; margin-bottom: 14px; }
+  .step::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 22px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .step details {
+    background: var(--card);
+    border-radius: 14px;
+    border-left: 5px solid var(--accent);
+    box-shadow: 0 4px 16px rgba(31,41,55,.08);
+    transition: box-shadow .25s ease, transform .25s ease;
+    animation: rise .6s ease both;
+  }
+  .step details:hover { box-shadow: 0 10px 26px rgba(31,41,55,.14); transform: translateX(3px); }
+  .step details[open] { box-shadow: 0 12px 30px rgba(31,41,55,.16); }
+  .step summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .step summary::-webkit-details-marker { display: none; }
+  .when {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .step h3 { font-size: 1.05rem; margin: 2px 0 0; }
+  .step .place { font-size: .9rem; color: var(--muted); margin: 2px 0 0; }
+  .chev {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    transition: transform .25s ease;
+  }
+  .step details[open] .chev { transform: rotate(45deg); }
+  .detail { padding: 14px 20px 18px; border-top: 1px solid rgba(127,127,127,.2); }
+  .detail p { margin: 0 0 10px; font-size: .95rem; }
+  .detail ul { margin: 0; padding-left: 20px; font-size: .95rem; }
+  .detail li { margin-bottom: 6px; }
+  .detail h4 { font-size: .9rem; margin: 12px 0 4px; color: var(--accent); }
+  .tag {
+    display: inline-block;
+    font-size: .76rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin: 6px 6px 0 0;
+  }
+
+  .teal { --accent: var(--teal); }
+  .indigo { --accent: var(--indigo); }
+  .amber { --accent: var(--amber); }
+  .rose { --accent: var(--rose); }
+
+  /* Certification */
+  .cert {
+    background: linear-gradient(135deg, var(--teal), var(--indigo));
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 28px rgba(79,70,229,.25);
+  }
+  .cert h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .cert p { margin: 0 0 12px; opacity: .95; }
+  .cert ul { margin: 0; padding-left: 20px; }
+  .skills { display: grid; gap: 8px; margin-top: 8px; }
+  .skill { padding: 0; }
+  .skill strong { display: block; font-size: .9rem; font-weight: 600; }
+  .skill-names { margin: 8px 0 0; padding-left: 18px; font-size: .9rem; }
+
+  /* Projects */
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(31,41,55,.08);
+    border-top: 5px solid var(--accent);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31,41,55,.14); }
+  .card.wide { grid-column: 1 / -1; }
+  .card h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  .card .meta { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
+  .card p { margin: 0 0 14px; font-size: .95rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 52px; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<main>
+
+<header class="hero">
+  <span class="kicker">Open to work in Ireland</span>
   <h1>Rachel Kunjumon</h1>
-  <p class="sub">Data engineer, Dublin. BI and ETL developer with 3.5 years of SQL and SSIS work, and a Microsoft Fabric Data Engineer Associate.</p>
-  <p class="links">
-    <a href="mailto:rachelkunjumon@gmail.com">rachelkunjumon@gmail.com</a>
-    <a href="https://www.linkedin.com/in/rachel-kunjumon-rk99">LinkedIn</a>
+  <p class="role">Data Engineer · open to Data Analyst and Software roles in Ireland</p>
+  <p class="intro">I started with SQL Server and SSIS, building systems for banking and healthcare clients, and I learned that a pipeline is only as good as the data it delivers. Over time I cared less about making things run and more about making them right: checking records, tracing faults to their cause, and making sure data arrived intact. In Dublin I went back to study, learned Python and PySpark, and built a lakehouse pipeline in Microsoft Fabric. I now hold the DP-700 certification, and I'm looking for a data engineering role in Ireland, where I want to bring that same care to every load.</p>
+  <div class="links">
+    <a href="mailto:rachelkunjumon@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/rachel-kunjumon-rk99/">LinkedIn</a>
     <a href="https://github.com/Rach-K">GitHub</a>
-  </p>
-
-  <h2>Projects</h2>
-
-  <div class="project">
-    <h3>Irish Hospital Waiting Lists Data Pipeline (Microsoft Fabric)</h3>
-    <p class="meta">Personal project, 2026</p>
-    <p>An end-to-end pipeline on public NTPF hospital waiting list data, from ingestion into a Lakehouse through bronze, silver and gold layers to a Power BI report. The PySpark notebooks run cleaning and data quality checks that stop the load when a check fails. Delta Lake MERGE lets loads be re-run safely. A star schema in Fabric Warehouse is loaded by a T-SQL stored procedure, and every output is checked against the source files.</p>
-    <p><span class="tag">Microsoft Fabric</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">T-SQL</span><span class="tag">Power BI</span><span class="tag">Git</span></p>
   </div>
+</header>
 
-  <div class="project">
-    <h3>DigiValuate: Handwritten Answer-Sheet Evaluation</h3>
-    <p class="meta">Bachelor's final-year project</p>
-    <p>An online paper evaluation system that uses natural language processing to assess handwritten answer sheets and publish marks automatically. It reached the Top 15 at the Reboot Kerala Hackathon.</p>
-    <p><span class="tag">Python 3</span><span class="tag">SQLite</span><span class="tag">NLP</span></p>
-  </div>
+<div class="stats">
+  <div class="stat teal"><div class="num">3.5+ yrs</div><div class="label">Years of SQL and ETL work</div></div>
+  <div class="stat indigo"><div class="num">DP-700</div><div class="label">Fabric Data Engineer Associate</div></div>
+  <div class="stat amber"><div class="num">MSc</div><div class="label">Computing (Data Analytics), Dublin City University</div></div>
+</div>
 
-  <div class="project">
-    <h3>Loan Default Prediction and Financial Risk Assessment</h3>
-    <p class="meta">Master's practicum, Dublin City University</p>
-    <p>A machine learning solution in Python to predict loan default risk on a high-volume dataset. It compares several classification models and class-imbalance strategies, and evaluates predictions alongside expected financial loss.</p>
-    <p><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Classification</span></p>
-  </div>
+<main>
 
-  <h2>Experience</h2>
-  <div class="project">
-    <h3>BI and ETL Developer, D2K Technologies (Sep 2023 to Jun 2025)</h3>
-    <p>Built and supported SQL and SSIS pipelines, SSRS reports and a legacy system data migration for banking clients. Tuned stored procedures, traced issues through UAT and production, and reconciled record counts and values between old and new systems.</p>
-  </div>
-  <div class="project">
-    <h3>Systems Engineer, Infosys Limited (Sep 2021 to Jun 2023)</h3>
-    <p>Built SSIS ETL pipelines for US healthcare clients, with unit testing, scheduled jobs and deployments to UAT and production. One pipeline went live with zero production issues and earned an Infosys Insta Award.</p>
-  </div>
+  <section>
+    <h2>My Journey</h2>
+    <p class="sub">Select a step to see the details.</p>
+    <div class="timeline">
 
-  <h2>Certifications</h2>
-  <ul>
-    <li>Microsoft Certified: Fabric Data Engineer Associate (DP-700), December 2026</li>
-    <li>PySpark project and certificate, Coursera</li>
-    <li>PwC Power BI Virtual Case Experience, August 2023</li>
-  </ul>
+      <div class="step teal">
+        <details>
+          <summary>
+            <div>
+              <span class="when">2017 to 2021</span>
+              <h3>B.Tech (Honours), Computer Science and Engineering</h3>
+              <p class="place">St. Joseph's College of Engineering and Technology, Palai, Kerala · 8.61 CGPA</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <p>My final-year project was DigiValuate, an online paper evaluation system that uses natural language processing to assess handwritten answer sheets and publish mark sheets automatically. It was built in Python 3 with an SQLite database, using Anaconda.</p>
+            <h4>Hackathons</h4>
+            <ul>
+              <li>Reboot Kerala Hackathon 2020: qualified for the Top 15 and received a special mention. The team also reached the finals with Odu Komban, a transportation-theme project.</li>
+              <li>Women Hackathon 2017, organised by ICFOSS and SPACE at Technopark, Trivandrum.</li>
+            </ul>
+            <h4>Activities and courses</h4>
+            <ul>
+              <li>National Service Scheme volunteer (2018 to 2020), serving as Volunteer Secretary in 2019 to 2020.</li>
+              <li>Member of the Computer Society of India (2018 to 2021).</li>
+              <li>Coursera: Introduction to Data Science and Basic Machine Learning. NPTEL: Introduction to Internet of Things.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-  <h2>Education</h2>
-  <ul>
-    <li>MSc in Computing (Data Analytics), Dublin City University, 2025 to 2026</li>
-    <li>B.Tech (Honours) in Computer Science and Engineering, APJ Abdul Kalam Technological University, 2017 to 2021</li>
-  </ul>
+      <div class="step indigo">
+        <details>
+          <summary>
+            <div>
+              <span class="when">Sep 2021 to Jun 2023</span>
+              <h3>Systems Engineer, Infosys Limited</h3>
+              <p class="place">Bangalore · Client: Molina Healthcare (US)</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <ul>
+              <li><strong>Iowa State PCP Assignment and Reassignment:</strong> built a Visual Studio and SSIS system for assigning and reassigning primary care providers to members, and created the related reports in SSRS.</li>
+              <li><strong>NY Prospective Enrolment:</strong> built an SSIS system from scratch to enrol new members in health plans, with error handling. It went live with zero production issues and earned an Infosys Insta Award.</li>
+              <li><strong>QNXT:</strong> implemented logic and deployed change requests on a healthcare management platform, and automated package runs with Autosys jobs.</li>
+              <li>Worked with unit testing, deployments and defect tracking in JIRA throughout.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="step amber">
+        <details>
+          <summary>
+            <div>
+              <span class="when">Sep 2023 to Jun 2025</span>
+              <h3>MSBI Developer, D2K Technologies</h3>
+              <p class="place">Navi Mumbai · Clients: NABARD and The Nainital Bank</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <h4>ENSURE 2.0, NABARD</h4>
+            <ul>
+              <li>A data collection and management system for regulatory monitoring and reporting. I developed and enhanced the enquire module for raising and managing complaints.</li>
+              <li>Improved stored procedure performance and resolved root causes of issues in UAT and production.</li>
+              <li>Built an SSIS migration package and the migration queries, and contributed to the technical documentation.</li>
+              <li>Worked directly with the client on requirements for the AMI and FMS modules.</li>
+            </ul>
+            <h4>Loan Origination System, The Nainital Bank</h4>
+            <ul>
+              <li>Designed eligibility checks using permission and deviation logic, and built tailored loan management reports.</li>
+              <li>Implemented encryption and decryption in stored procedures to protect personally identifiable information.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="step rose">
+        <details>
+          <summary>
+            <div>
+              <span class="when">Sep 2025 to Aug 2026</span>
+              <h3>MSc in Computing (Data Analytics), Dublin City University</h3>
+              <p class="place">Dublin, Ireland</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <h4>Key modules</h4>
+            <ul>
+              <li>Machine Learning and Artificial Intelligence</li>
+              <li>Data Analytics and Data Mining</li>
+              <li>Statistical Data Analysis</li>
+              <li>Data Management and Visualisation</li>
+              <li>Cloud Technologies</li>
+            </ul>
+            <h4>Projects built during the course</h4>
+            <ul>
+              <li>Loan default prediction, master's practicum: comparing classification models and class-imbalance strategies.</li>
+              <li>Energy poverty risk classification in Ireland, group project using BER and Census data.</li>
+              <li>PySpark music listening analysis, and London Airbnb analysis.</li>
+              <li>Microsoft Fabric pipeline on NTPF hospital waiting list data, built as a personal project.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="step teal">
+        <details>
+          <summary>
+            <div>
+              <span class="when">December 2026</span>
+              <h3>Microsoft Certified: Fabric Data Engineer Associate</h3>
+              <p class="place">Microsoft · DP-700</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <p>Passed the DP-700 exam. The three skill areas it measures are listed in the Certification section below.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Certification</h2>
+    <div class="cert">
+      <h3>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</h3>
+      <p>Microsoft, December 2026</p>
+      <ul class="skill-names">
+        <li>Implement and manage an analytics solution</li>
+        <li>Ingest and transform data</li>
+        <li>Monitor and optimize an analytics solution</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <p class="sub">Academic and personal projects, with the tools used in each.</p>
+    <div class="grid">
+      <article class="card teal wide">
+        <h3>Irish Hospital Waiting Lists Data Pipeline</h3>
+        <p class="meta">Microsoft Fabric · Personal project, 2026</p>
+        <p>An end-to-end pipeline on public NTPF hospital waiting list data, from ingestion through bronze, silver and gold layers to a Power BI report. PySpark notebooks run data quality checks that stop the load when a check fails. Delta Lake MERGE lets loads be re-run safely.</p>
+        <span class="tag">Fabric</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">T-SQL</span><span class="tag">Power BI</span><span class="tag">Git</span>
+      </article>
+
+      <article class="card amber">
+        <h3>Loan Default Prediction</h3>
+        <p class="meta">Master's practicum, Dublin City University</p>
+        <p>Machine learning in Python to predict loan default risk. Compares several classification models and class-imbalance strategies, and evaluates predictions alongside expected financial loss.</p>
+        <span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Classification</span>
+      </article>
+
+      <article class="card indigo">
+        <h3>DigiValuate</h3>
+        <p class="meta">Bachelor's final-year project</p>
+        <p>Online paper evaluation using natural language processing to assess handwritten answer sheets and publish marks automatically.</p>
+        <span class="tag">Python 3</span><span class="tag">SQLite</span><span class="tag">NLP</span>
+      </article>
+    </div>
+  </section>
+
+  <footer>Rachel Kunjumon · Dublin, Ireland</footer>
 </main>
+
 </body>
 </html>
