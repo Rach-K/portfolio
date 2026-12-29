@@ -34,7 +34,6 @@
     color: #fff;
     background: linear-gradient(120deg, var(--indigo), var(--teal), var(--amber));
     background-size: 200% 200%;
-    animation: shift 14s ease infinite;
   }
   .hero .kicker {
     display: inline-block;
@@ -232,15 +231,40 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+
+  /* links inside cards */
+  .cert p.cert-link { margin: 14px 0 0; }
+  .cert-link a { color: #fff; font-weight: 600; }
+  .proof a { color: var(--accent); font-weight: 600; margin-right: 16px; }
+
+  /* name no longer splits with a big gap on phones */
+  .hero h1 { line-height: 1.2; }
+
+  /* two equal project cards, so no empty third column */
+  .grid { grid-template-columns: 1fr 1fr; }
+
+  /* darker text on orange, easier to read */
+  .amber .tag, .amber .chev { color: #1f2937; }
+  .amber .when, .amber .detail h4, .stat.amber .num { color: #b45309; }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  /* lighter text colours in dark mode */
+  @media (prefers-color-scheme: dark) {
+    .indigo .when, .stat.indigo .num { color: #a5b4fc; }
+    .amber .when, .amber .detail h4, .stat.amber .num { color: #fbbf24; }
+    .proof a { color: #5eead4; }
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <span class="kicker">Open to work in Ireland</span>
   <h1>Rachel Kunjumon</h1>
-  <p class="role">Data Engineer · open to Data Analyst and Software roles in Ireland</p>
-  <p class="intro">I started with SQL Server and SSIS, building systems for banking and healthcare clients, and I learned that a pipeline is only as good as the data it delivers. Over time I cared less about making things run and more about making them right: checking records, tracing faults to their cause, and making sure data arrived intact. In Dublin I went back to study, learned Python and PySpark, and built a lakehouse pipeline in Microsoft Fabric. I now hold the DP-700 certification, and I'm looking for a data engineering role in Ireland, where I want to bring that same care to every load.</p>
+  <p class="role">Data Engineer · also open to Data Analyst and Software roles</p>
+  <p class="intro">My journey began in rows and tables. I carried healthcare records through SSIS pipelines and moved a bank's data from an old home to a new one, counting what left and what arrived. Then came Dublin, an MSc and Microsoft Fabric. The tools have changed, but the aim hasn't: I still build with care, so people can trust what they read.</p>
   <div class="links">
     <a href="mailto:rachelkunjumon@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/rachel-kunjumon-rk99/">LinkedIn</a>
@@ -249,9 +273,8 @@
 </header>
 
 <div class="stats">
-  <div class="stat teal"><div class="num">3.5+ yrs</div><div class="label">Years of SQL and ETL work</div></div>
+  <div class="stat teal"><div class="num">3.5+ yrs</div><div class="label">of SQL and ETL work</div></div>
   <div class="stat indigo"><div class="num">DP-700</div><div class="label">Fabric Data Engineer Associate</div></div>
-  <div class="stat amber"><div class="num">MSc</div><div class="label">Computing (Data Analytics), Dublin City University</div></div>
 </div>
 
 <main>
@@ -260,81 +283,6 @@
     <h2>My Journey</h2>
     <p class="sub">Select a step to see the details.</p>
     <div class="timeline">
-
-      <div class="step teal">
-        <details>
-          <summary>
-            <div>
-              <span class="when">2017 to 2021</span>
-              <h3>B.Tech (Honours), Computer Science and Engineering</h3>
-              <p class="place">St. Joseph's College of Engineering and Technology, Palai, Kerala · 8.61 CGPA</p>
-            </div>
-            <span class="chev">+</span>
-          </summary>
-          <div class="detail">
-            <p>My final-year project was DigiValuate, an online paper evaluation system that uses natural language processing to assess handwritten answer sheets and publish mark sheets automatically. It was built in Python 3 with an SQLite database, using Anaconda.</p>
-            <h4>Hackathons</h4>
-            <ul>
-              <li>Reboot Kerala Hackathon 2020: qualified for the Top 15 and received a special mention. The team also reached the finals with Odu Komban, a transportation-theme project.</li>
-              <li>Women Hackathon 2017, organised by ICFOSS and SPACE at Technopark, Trivandrum.</li>
-            </ul>
-            <h4>Activities and courses</h4>
-            <ul>
-              <li>National Service Scheme volunteer (2018 to 2020), serving as Volunteer Secretary in 2019 to 2020.</li>
-              <li>Member of the Computer Society of India (2018 to 2021).</li>
-              <li>Coursera: Introduction to Data Science and Basic Machine Learning. NPTEL: Introduction to Internet of Things.</li>
-            </ul>
-          </div>
-        </details>
-      </div>
-
-      <div class="step indigo">
-        <details>
-          <summary>
-            <div>
-              <span class="when">Sep 2021 to Jun 2023</span>
-              <h3>Systems Engineer, Infosys Limited</h3>
-              <p class="place">Bangalore · Client: Molina Healthcare (US)</p>
-            </div>
-            <span class="chev">+</span>
-          </summary>
-          <div class="detail">
-            <ul>
-              <li><strong>Iowa State PCP Assignment and Reassignment:</strong> built a Visual Studio and SSIS system for assigning and reassigning primary care providers to members, and created the related reports in SSRS.</li>
-              <li><strong>NY Prospective Enrolment:</strong> built an SSIS system from scratch to enrol new members in health plans, with error handling. It went live with zero production issues and earned an Infosys Insta Award.</li>
-              <li><strong>QNXT:</strong> implemented logic and deployed change requests on a healthcare management platform, and automated package runs with Autosys jobs.</li>
-              <li>Worked with unit testing, deployments and defect tracking in JIRA throughout.</li>
-            </ul>
-          </div>
-        </details>
-      </div>
-
-      <div class="step amber">
-        <details>
-          <summary>
-            <div>
-              <span class="when">Sep 2023 to Jun 2025</span>
-              <h3>MSBI Developer, D2K Technologies</h3>
-              <p class="place">Navi Mumbai · Clients: NABARD and The Nainital Bank</p>
-            </div>
-            <span class="chev">+</span>
-          </summary>
-          <div class="detail">
-            <h4>ENSURE 2.0, NABARD</h4>
-            <ul>
-              <li>A data collection and management system for regulatory monitoring and reporting. I developed and enhanced the enquire module for raising and managing complaints.</li>
-              <li>Improved stored procedure performance and resolved root causes of issues in UAT and production.</li>
-              <li>Built an SSIS migration package and the migration queries, and contributed to the technical documentation.</li>
-              <li>Worked directly with the client on requirements for the AMI and FMS modules.</li>
-            </ul>
-            <h4>Loan Origination System, The Nainital Bank</h4>
-            <ul>
-              <li>Designed eligibility checks using permission and deviation logic, and built tailored loan management reports.</li>
-              <li>Implemented encryption and decryption in stored procedures to protect personally identifiable information.</li>
-            </ul>
-          </div>
-        </details>
-      </div>
 
       <div class="step rose">
         <details>
@@ -360,7 +308,57 @@
               <li>Loan default prediction, master's practicum: comparing classification models and class-imbalance strategies.</li>
               <li>Energy poverty risk classification in Ireland, group project using BER and Census data.</li>
               <li>PySpark music listening analysis, and London Airbnb analysis.</li>
-              <li>Microsoft Fabric pipeline on NTPF hospital waiting list data, built as a personal project.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="step amber">
+        <details open>
+          <summary>
+            <div>
+              <span class="when">Sep 2023 to Jun 2025</span>
+              <h3>MSBI Developer, D2K Technologies</h3>
+              <p class="place">Navi Mumbai · Clients: NABARD and The Nainital Bank</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <h4>ENSURE 2.0, NABARD</h4>
+            <p>A data collection and management system for regulatory monitoring and reporting.</p>
+            <ul>
+              <li>Migrated data from the legacy system into ENSURE 2.0 using an SSIS package and migration queries.</li>
+              <li>Wrote source-to-target mapping documents, checked record counts, reconciled values and fixed bad data.</li>
+              <li>Developed and enhanced the enquire module for raising and managing complaints.</li>
+              <li>Improved stored procedure performance and resolved root causes of issues in UAT and production.</li>
+              <li>Created SSRS reports and contributed to the technical documentation.</li>
+              <li>Worked directly with the client on requirements for the AMI and FMS modules.</li>
+            </ul>
+            <h4>Loan Origination System, The Nainital Bank</h4>
+            <ul>
+              <li>Designed eligibility checks using permission and deviation logic, and built tailored loan management reports.</li>
+              <li>Implemented encryption and decryption in stored procedures to protect personally identifiable information.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="step indigo">
+        <details open>
+          <summary>
+            <div>
+              <span class="when">Sep 2021 to Jun 2023</span>
+              <h3>Systems Engineer, Infosys Limited</h3>
+              <p class="place">Bengaluru · Client: Molina Healthcare (US)</p>
+            </div>
+            <span class="chev">+</span>
+          </summary>
+          <div class="detail">
+            <ul>
+              <li><strong>Iowa State PCP Assignment and Reassignment:</strong> built a Visual Studio and SSIS system for assigning and reassigning primary care providers to members, and created the related reports in SSRS.</li>
+              <li><strong>NY Prospective Enrolment:</strong> built an SSIS system from scratch to enrol new members in health plans, with error handling. It went live with zero production issues and earned an Infosys Insta Award.</li>
+              <li><strong>QNXT:</strong> implemented logic and deployed change requests on a healthcare management platform, and automated package runs with Autosys jobs.</li>
+              <li>Worked with unit testing, deployments and defect tracking in JIRA throughout.</li>
             </ul>
           </div>
         </details>
@@ -370,14 +368,25 @@
         <details>
           <summary>
             <div>
-              <span class="when">December 2026</span>
-              <h3>Microsoft Certified: Fabric Data Engineer Associate</h3>
-              <p class="place">Microsoft · DP-700</p>
+              <span class="when">2017 to 2021</span>
+              <h3>B.Tech (Honours), Computer Science and Engineering</h3>
+              <p class="place">APJ Abdul Kalam Technological University · St. Joseph's College of Engineering and Technology, Palai, Kerala · 8.61 CGPA</p>
             </div>
             <span class="chev">+</span>
           </summary>
           <div class="detail">
-            <p>Passed the DP-700 exam. The three skill areas it measures are listed in the Certification section below.</p>
+            <p>My final-year project was DigiValuate, an online paper evaluation system that uses natural language processing to assess handwritten answer sheets and publish mark sheets automatically. It was built in Python 3 with an SQLite database, using Anaconda.</p>
+            <h4>Hackathons</h4>
+            <ul>
+              <li>Reboot Kerala Hackathon 2020: Top 15 finalist, with a special mention.</li>
+              <li>Women Hackathon 2017, organised by ICFOSS and SPACE at Technopark, Trivandrum.</li>
+            </ul>
+            <h4>Activities and courses</h4>
+            <ul>
+              <li>National Service Scheme volunteer (2018 to 2020), serving as Volunteer Secretary in 2019 to 2020.</li>
+              <li>Member of the Computer Society of India (2018 to 2021).</li>
+              <li>Coursera: Introduction to Data Science and Basic Machine Learning. NPTEL: Introduction to Internet of Things.</li>
+            </ul>
           </div>
         </details>
       </div>
@@ -385,18 +394,6 @@
     </div>
   </section>
 
-  <section>
-    <h2>Certification</h2>
-    <div class="cert">
-      <h3>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</h3>
-      <p>Microsoft, December 2026</p>
-      <ul class="skill-names">
-        <li>Implement and manage an analytics solution</li>
-        <li>Ingest and transform data</li>
-        <li>Monitor and optimize an analytics solution</li>
-      </ul>
-    </div>
-  </section>
 
   <section>
     <h2>Projects</h2>
@@ -405,8 +402,9 @@
       <article class="card teal wide">
         <h3>Irish Hospital Waiting Lists Data Pipeline</h3>
         <p class="meta">Microsoft Fabric · Personal project, 2026</p>
-        <p>An end-to-end pipeline on public NTPF hospital waiting list data, from ingestion through bronze, silver and gold layers to a Power BI report. PySpark notebooks run data quality checks that stop the load when a check fails. Delta Lake MERGE lets loads be re-run safely.</p>
-        <span class="tag">Fabric</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">T-SQL</span><span class="tag">Power BI</span><span class="tag">Git</span>
+        <p>A Microsoft Fabric project on NTPF hospital waiting list data. A pipeline downloads the files, a PySpark notebook checks them and applies Delta Lake MERGE, and a T-SQL procedure loads a Warehouse star schema with a row count check. DAX measures in a Direct Lake model feed a Power BI overview page.</p>
+        <p class="proof"><a href="https://github.com/Rach-K/fabric-hospital-waiting-lists">Code</a></p>
+        <span class="tag">Fabric</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">T-SQL</span><span class="tag">DAX</span><span class="tag">Power BI</span><span class="tag">Git</span>
       </article>
 
       <article class="card amber">
@@ -422,6 +420,32 @@
         <p>Online paper evaluation using natural language processing to assess handwritten answer sheets and publish marks automatically.</p>
         <span class="tag">Python 3</span><span class="tag">SQLite</span><span class="tag">NLP</span>
       </article>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Skills</h2>
+    <div class="card teal">
+      <p><strong>Data engineering:</strong> Microsoft Fabric, PySpark, Delta Lake, ETL/ELT, Medallion architecture</p>
+      <p><strong>SQL and reporting:</strong> SQL Server, T-SQL, SSIS, SSRS, Power BI, DAX</p>
+      <p><strong>Data quality and modelling:</strong> Data migration, source-to-target mapping, reconciliation, star schema, data warehousing</p>
+      <p><strong>Tools:</strong> Python, Git, JIRA, Autosys</p>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Certification</h2>
+    <div class="cert">
+      <h3>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</h3>
+      <p>Microsoft, December 2026</p>
+      <ul class="skill-names">
+        <li>Implement and manage an analytics solution</li>
+        <li>Ingest and transform data</li>
+        <li>Monitor and optimize an analytics solution</li>
+      </ul>
+      <p class="cert-link"><a href="https://learn.microsoft.com/api/credentials/share/en-ie/RachelKunjumon-7598/FE1D331240F4081E?sharingId=725A2431A76C618">Verify credential</a></p>
     </div>
   </section>
 
